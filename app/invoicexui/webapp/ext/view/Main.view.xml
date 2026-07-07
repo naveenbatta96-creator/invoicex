@@ -1,0 +1,14 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:macros="sap.fe.macros" xmlns:html="http://www.w3.org/1999/xhtml" controllerName="invoicex.ui.invoicexui.ext.view.Main" xmlns:macrosTable="sap.fe.macros.table">
+    <macros:Page id="Page" title="list page" description="list page">
+        <macros:Table id="Table" metaPath="/TemplateMasters/@com.sap.vocabularies.UI.v1.LineItem" header="Invoice">
+            <macros:actions>
+                <macrosTable:Action id="add-template-Main.controller" key="add-template-Main.controller" text="Add Template" press=".onAddTemplate" requiresSelection="false"/>
+            </macros:actions>
+            <macros:columns>
+                <macrosTable:Column id="TableColumn" header=" " importance="High" width="3rem" anchor="DataField::isStandard" placement="After" key="-">
+                    <core:Fragment fragmentName="invoicex.ui.invoicexui.ext.fragment.DeleteColumn" type="XML"/>
+                </macrosTable:Column>
+            </macros:columns>
+        </macros:Table>
+    </macros:Page>
+</mvc:View>

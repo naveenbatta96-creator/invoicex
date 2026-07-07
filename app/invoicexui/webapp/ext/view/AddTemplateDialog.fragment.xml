@@ -1,0 +1,24 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Add Template" contentWidth="25rem">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Template Name" labelFor="templateNameInput" required="true" />
+                <Input id="templateNameInput" placeholder="Enter template name" />
+
+                <Label text="Template Type" labelFor="templateTypeSelect" required="true"
+                    class="sapUiSmallMarginTop" />
+                <Select id="templateTypeSelect" items="{templateTypes>/}">
+                    <core:Item key="{templateTypes>ID}" text="{templateTypes>name}" />
+                </Select>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onConfirmAddTemplate" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelAddTemplate" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

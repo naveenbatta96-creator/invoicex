@@ -1,0 +1,26 @@
+ID,name
+167f72ff-faa3-471d-a613-c1b11764b41d,Invoice Number
+699261e8-aed4-4b23-8a69-c27a533fe78d,Invoice Date
+90453c48-35e7-4c5c-86e3-304ac7983552,PO Number
+d9b2a776-ca97-43a1-ac5e-66e7b3b10529,Supplier Name
+8995e40e-b7be-493b-a072-a5ff85856887,Supplier Code
+92307c5f-ca19-45cd-af9c-d967eef788d2,Currency
+7aae6b8c-39f3-4e53-b31b-0c5a09758cae,Total Amount
+ba43a483-496a-44ec-89a7-383f552ded93,Tax Amount
+a7a06d5f-1ef8-4e44-b690-d20bd49ffd12,Posting Date
+2cc3b5fe-2f22-435b-9257-54d2090260ac,Document Text
+bace72b3-3c1b-4d97-9ae0-dee2e9af4766,Payment Blocking Reason
+5f1c17bb-dd73-422d-864c-2c84b3099a05,Reference Details
+8204f8b2-e1dc-4db4-a149-3ddac2ab00bd,Company Code
+cbdc4878-63a0-4c45-9436-852b3b0f5489,PO Item
+5dd7defa-ac34-4ccc-b4fb-f1cb3125fa85,Material Description
+614d03ca-b7c8-47d1-bc81-64077640be74,Quantity
+39c63847-8892-4e3f-814f-bd18a540e2f1,Unit
+8b6d6bdc-a8db-4e33-9e48-09d0658f2720,Unit Price
+fdd3bd30-7746-47c4-b130-e5a01054becd,Tax Code
+f1d0a7c4-dd5b-4dc7-ade7-5727943ff753,Cost Center
+ac9664fc-6aa3-47a7-ba90-e0e62ae6dde3,GL Account
+5691d29b-151f-4b92-bf3b-5093b92fbd0b,Account Assignment
+5ddf63b8-c212-4b0f-9cd9-afa5e906136c,Item Category
+b632f9b1-474b-4db7-9338-0488b2644a12,Plant
+b72a1ba0-b2de-4f54-b2ae-171fe0d23695,Invoice Amount

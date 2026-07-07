@@ -1,0 +1,3 @@
+ID,templateName,templateType_ID,status,isStandard
+b6e622a8-8497-4709-a709-745ec0f95e44,Standard Invoice Template,a7d4e3f8-158a-4b64-b23d-40c8383c5453,Active,true
+d4e5f6a7-1234-4abc-9def-123456789abc,Standard Invoice Template Without PO,32d35217-d607-4497-bb75-22901b63e6bd,Active,true

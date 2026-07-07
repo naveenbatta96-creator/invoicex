@@ -1,0 +1,134 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    controllerName="invoicex.ui.invoicexui.ext.view.ObjectPage">
+    <Page id="ObjectPage" title="{i18n>ObjectPageTitle}" showNavButton="true"
+        navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader
+                title="{templateName}"
+                number="{status}"
+                numberUnit="Status">
+                <attributes>
+                    <ObjectAttribute title="Template Type" text="{templateType/name}" />
+                    <ObjectAttribute title="Standard Template"
+                        text="{= ${isStandard} ? 'Yes' : 'No'}" />
+                </attributes>
+            </ObjectHeader>
+
+            <Table
+                id="mappingsTable"
+                items="{mappings}"
+                growing="true"
+                growingScrollToLoad="true">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Field Mappings" level="H2" />
+                        <ToolbarSpacer />
+                        <Button text="Auto Mapping" press=".onAutoMapping" />
+                        <Button text="AI Training" press=".onAiTraining" />
+                        <Button text="Add Fields" type="Emphasized" press=".onAddFields" />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="Level" />
+                    </Column>
+                    <Column>
+                        <Text text="Field Name" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Extract" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Simulate" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Derived Fields" />
+                    </Column>
+                    <Column>
+                        <Text text="API Field" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="AI Confidence Level" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectStatus text="{levelName/name}"
+                                state="{parts: ['levelName/name'], formatter: '.formatLevelState'}" />
+                            <Text text="{fieldName/name}" />
+                            <CheckBox selected="{path: 'extract', mode: 'TwoWay'}"
+                                select=".onToggleMappingFlag" />
+                            <CheckBox selected="{path: 'simulate', mode: 'TwoWay'}"
+                                select=".onToggleMappingFlag" />
+                            <CheckBox selected="{path: 'derivedFields', mode: 'TwoWay'}"
+                                select=".onToggleMappingFlag" />
+                            <Text text="{apiField/name}" />
+                            <Text text="{aiConfidence}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <Panel backgroundDesign="Transparent" class="sapUiMediumMarginTop" width="100%">
+                <headerToolbar>
+                    <Toolbar>
+                        <core:Icon src="sap-icon://list" class="sapUiTinyMarginEnd" />
+                        <Title text="Mapping Rules" level="H3" />
+                        <Text text="({= ${rulesModel>/rules/length} || 0} rules)"
+                            class="sapUiTinyMarginBegin" />
+                        <ToolbarSpacer />
+                        <Button text="Add Rule" icon="sap-icon://add" type="Transparent"
+                            press=".onAddRule" />
+                    </Toolbar>
+                </headerToolbar>
+                <content>
+                    <ScrollContainer height="300px" vertical="true" horizontal="false"
+                        width="100%">
+                        <Table
+                            id="mappingRulesTable"
+                            sticky="ColumnHeaders"
+                            items="{rules}"
+                            width="100%"
+                            noDataText="No mapping rules. Click 'Add Rule' or use Auto Map."
+                        >
+                            <columns>
+                                <Column width="10%">
+                                    <Text text="Sequence" />
+                                </Column>
+                                <Column width="35%">
+                                    <Text text="Rule ID" />
+                                </Column>
+                                <Column width="45%">
+                                    <Text text="Rule Name" />
+                                </Column>
+                                <Column width="10%" hAlign="Center">
+                                    <Text text="Action" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{sequence}" />
+                                        <Input value="{ruleId}"
+                                            placeholder="e.g. RULE_FETCH_ACCT_DOC" width="100%" />
+                                        <Input value="{ruleName}"
+                                            placeholder="e.g. Fetch Account Document"
+                                            width="100%" />
+                                        <HBox justifyContent="Center" alignItems="Center"
+                                            width="48px">
+                                            <Button icon="sap-icon://delete" type="Reject"
+                                                press=".onDeleteRule" />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

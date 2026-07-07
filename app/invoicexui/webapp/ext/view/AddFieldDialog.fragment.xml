@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Add Field" contentWidth="25rem">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Level" labelFor="fieldLevelSelect" required="true" />
+                <Select id="fieldLevelSelect" items="{levelNames>/}">
+                    <core:Item key="{levelNames>ID}" text="{levelNames>name}" />
+                </Select>
+
+                <Label text="Field Name" labelFor="fieldNameInput" required="true"
+                    class="sapUiSmallMarginTop" />
+                <Input id="fieldNameInput" placeholder="e.g. Delivery Date" />
+
+                <Label text="API Field" labelFor="apiFieldInput" class="sapUiSmallMarginTop" />
+                <Input id="apiFieldInput" placeholder="e.g. DeliveryDate (optional)" />
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Add" type="Emphasized" press=".onConfirmAddField" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelAddField" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
